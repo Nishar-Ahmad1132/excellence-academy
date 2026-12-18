@@ -18,6 +18,9 @@ const globalForDb = globalThis as unknown as {
 };
 
 function getPgDataDir(): string {
+  if (process.env.VERCEL) {
+    return path.join("/tmp", ".data", "pgdata");
+  }
   return path.join(process.cwd(), ".data", "pgdata");
 }
 
@@ -30,6 +33,15 @@ function safeDecode(value: string): string {
 }
 
 function buildPgPoolFromUrl(databaseUrl: string): Pool {
+  // Keep pool small (max: 1 on serverless, max: 3 locally) so Supabase Session Pooler never hits EMAXCONNSESSION
+  const poolMax = process.env.VERCEL ? 1 : 3;
+  const ssl =
+    databaseUrl.includes("supabase.co") ||
+    databaseUrl.includes("supabase.com") ||
+    databaseUrl.includes("sslmode=require")
+      ? { rejectUnauthorized: false }
+      : undefined;
+
   // Handle passwords containing unencoded special chars such as '@', '%', or '#'
   const schemeEnd = databaseUrl.indexOf("://");
   const lastAt = databaseUrl.lastIndexOf("@");
@@ -53,22 +65,20 @@ function buildPgPoolFromUrl(databaseUrl: string): Pool {
         host,
         port: Number(portStr || 5432),
         database: database || "postgres",
-        max: 10,
-        ssl:
-          databaseUrl.includes("supabase.co") || databaseUrl.includes("sslmode=require")
-            ? { rejectUnauthorized: false }
-            : undefined,
+        max: poolMax,
+        idleTimeoutMillis: 10_000,
+        connectionTimeoutMillis: 10_000,
+        ssl,
       });
     }
   }
 
   return new Pool({
     connectionString: databaseUrl,
-    max: 10,
-    ssl:
-      databaseUrl.includes("supabase.co") || databaseUrl.includes("sslmode=require")
-        ? { rejectUnauthorized: false }
-        : undefined,
+    max: poolMax,
+    idleTimeoutMillis: 10_000,
+    connectionTimeoutMillis: 10_000,
+    ssl,
   });
 }
 
@@ -135,7 +145,6 @@ function createDbInstance(): { db: AppDatabase; client: PGlite | Pool; isPglite:
     };
   }
 
-  // If .env.local reloaded with a different DATABASE_URL, close the old client and re-init
   if (globalForDb.__eaPgClient && globalForDb.__eaDbUrl !== databaseUrl) {
     globalForDb.__eaInitPromise = undefined;
     if (globalForDb.__eaIsPglite) {
@@ -189,13 +198,13 @@ export async function ensureDatabaseReady(): Promise<void> {
         await (client as PGlite).waitReady;
       } catch (err) {
         console.warn(
-          "Local PGlite checkpoint was interrupted; resetting .data/pgdata...",
+          "Local PGlite checkpoint was interrupted; resetting pgdata...",
           err instanceof Error ? err.message : err
         );
         try {
           await (client as PGlite).close();
         } catch {
-          // ignore close errors on failed instance
+          // ignore close errors
         }
         const recovered = createPgliteClient(true);
         client = recovered.client;
@@ -204,29 +213,51 @@ export async function ensureDatabaseReady(): Promise<void> {
       }
     }
 
-    const schemaPath = path.join(
-      process.cwd(),
-      "supabase",
-      "migrations",
-      "001_initial_schema.sql"
-    );
-
-    if (fs.existsSync(schemaPath)) {
-      const ddl = fs.readFileSync(schemaPath, "utf8");
-      const safeDdl = isPglite
-        ? ddl.replace(/CREATE EXTENSION IF NOT EXISTS "pgcrypto";/gi, "")
-        : ddl;
-
+    // Fast schema check: only run full DDL if the users table doesn't exist yet
+    let schemaExists = false;
+    try {
       if (isPglite) {
-        await (client as PGlite).exec(safeDdl);
+        const res = await (client as PGlite).query<{ exists: string | null }>(
+          `SELECT to_regclass('public.users') AS exists`
+        );
+        schemaExists = Boolean(res.rows[0]?.exists);
       } else {
-        await (client as Pool).query(safeDdl);
+        const res = await (client as Pool).query<{ exists: string | null }>(
+          `SELECT to_regclass('public.users') AS exists`
+        );
+        schemaExists = Boolean(res.rows[0]?.exists);
+      }
+    } catch {
+      schemaExists = false;
+    }
+
+    if (!schemaExists) {
+      const schemaPath = path.join(
+        process.cwd(),
+        "supabase",
+        "migrations",
+        "001_initial_schema.sql"
+      );
+
+      if (fs.existsSync(schemaPath)) {
+        const ddl = fs.readFileSync(schemaPath, "utf8");
+        const safeDdl = isPglite
+          ? ddl.replace(/CREATE EXTENSION IF NOT EXISTS "pgcrypto";/gi, "")
+          : ddl;
+
+        if (isPglite) {
+          await (client as PGlite).exec(safeDdl);
+        } else {
+          await (client as Pool).query(safeDdl);
+        }
       }
     }
 
-    // Bootstrap ONLY essential Admin login & blank CMS layout (never demo data)
-    const { bootstrapCleanDatabase } = await import("./bootstrap");
-    await bootstrapCleanDatabase();
+    const existingUsers = await db.select({ id: schema.users.id }).from(schema.users).limit(1);
+    if (existingUsers.length === 0) {
+      const { bootstrapCleanDatabase } = await import("./bootstrap");
+      await bootstrapCleanDatabase();
+    }
   })().catch((err) => {
     globalForDb.__eaInitPromise = undefined;
     throw err;
