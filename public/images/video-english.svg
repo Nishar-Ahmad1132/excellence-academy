@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#0F295C"/>
+  <circle cx="520" cy="90" r="120" fill="#2563EB" fill-opacity="0.4"/>
+  <rect x="44" y="44" width="110" height="34" rx="17" fill="#FACC15"/>
+  <text x="99" y="66" text-anchor="middle" fill="#0A1E46" font-family="Arial, sans-serif" font-size="14" font-weight="800">ENGLISH</text>
+  <text x="44" y="155" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="34" font-weight="800">Grammar &amp; Writing</text>
+  <text x="44" y="195" fill="#BFDBFE" font-family="Arial, sans-serif" font-size="20" font-weight="600">Voice, Speech &amp; Comprehension</text>
+  <circle cx="530" cy="240" r="46" fill="#F59E0B"/>
+  <polygon points="518,220 554,240 518,260" fill="#0A1E46"/>
+</svg>

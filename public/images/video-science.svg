@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#1E1B4B"/>
+  <circle cx="540" cy="80" r="130" fill="#7C3AED" fill-opacity="0.35"/>
+  <rect x="44" y="44" width="110" height="34" rx="17" fill="#FACC15"/>
+  <text x="99" y="66" text-anchor="middle" fill="#0A1E46" font-family="Arial, sans-serif" font-size="14" font-weight="800">SCIENCE</text>
+  <text x="44" y="155" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="34" font-weight="800">Chemical Reactions</text>
+  <text x="44" y="195" fill="#DDD6FE" font-family="Arial, sans-serif" font-size="20" font-weight="600">Physics &amp; Chemistry Concept Lab</text>
+  <circle cx="110" cy="275" r="32" stroke="#FACC15" stroke-width="3"/>
+  <ellipse cx="110" cy="275" rx="50" ry="18" stroke="#93C5FD" stroke-width="2" transform="rotate(30 110 275)"/>
+  <circle cx="530" cy="240" r="46" fill="#F59E0B"/>
+  <polygon points="518,220 554,240 518,260" fill="#0A1E46"/>
+</svg>

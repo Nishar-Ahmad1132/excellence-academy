@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" fill="#0F295C"/>
+  <circle cx="150" cy="120" r="14" fill="#FACC15"/>
+  <circle cx="490" cy="100" r="18" fill="#F59E0B"/>
+  <circle cx="520" cy="290" r="12" fill="#93C5FD"/>
+  <rect x="120" y="120" width="400" height="180" rx="24" fill="#1D4ED8" stroke="#FACC15" stroke-width="4"/>
+  <text x="320" y="195" text-anchor="middle" fill="#FACC15" font-family="Arial, sans-serif" font-size="28" font-weight="800">ANNUAL AWARD CEREMONY</text>
+  <text x="320" y="235" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="18">Celebrating Excellence &amp; Hard Work</text>
+</svg>

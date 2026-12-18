@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" fill="#F0F7FF"/>
+  <rect x="130" y="55" width="380" height="310" rx="20" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="3"/>
+  <rect x="165" y="90" width="180" height="22" rx="11" fill="#0A1E46"/>
+  <rect x="165" y="136" width="310" height="16" rx="8" fill="#DBEAFE"/>
+  <rect x="165" y="172" width="270" height="16" rx="8" fill="#DBEAFE"/>
+  <rect x="165" y="208" width="290" height="16" rx="8" fill="#DBEAFE"/>
+  <rect x="165" y="264" width="140" height="48" rx="12" fill="#F59E0B"/>
+  <text x="235" y="294" text-anchor="middle" fill="#0A1E46" font-family="Arial, sans-serif" font-size="16" font-weight="800">A+ 95% SCORE</text>
+</svg>

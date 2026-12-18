@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" fill="#EFF6FF"/>
+  <rect x="40" y="36" width="560" height="220" rx="16" fill="#0A1E46" stroke="#1D4ED8" stroke-width="6"/>
+  <text x="320" y="120" text-anchor="middle" fill="#FACC15" font-family="Arial, sans-serif" font-size="24" font-weight="800">EXCELLENCE ACADEMY</text>
+  <text x="320" y="160" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="18">Interactive Mathematics &amp; Science Classroom</text>
+  <text x="320" y="198" text-anchor="middle" fill="#93C5FD" font-family="Arial, sans-serif" font-size="15">Concept Clarity • Personal Attention</text>
+  <rect x="90" y="290" width="120" height="75" rx="12" fill="#1D4ED8"/>
+  <rect x="260" y="290" width="120" height="75" rx="12" fill="#2563EB"/>
+  <rect x="430" y="290" width="120" height="75" rx="12" fill="#1D4ED8"/>
+</svg>

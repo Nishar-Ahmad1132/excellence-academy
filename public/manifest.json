@@ -1,0 +1,16 @@
+{
+  "name": "Excellence Academy – The Path to Success",
+  "short_name": "Excellence",
+  "description": "Coaching Institute Website & Management Portal for KG to 12th Standard (Maharashtra State Board), Titwala East.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A1E46",
+  "theme_color": "#0A1E46",
+  "icons": [
+    {
+      "src": "/images/logo-seal.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

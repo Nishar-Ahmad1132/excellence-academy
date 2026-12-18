@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#0A1E46"/>
+  <circle cx="540" cy="60" r="120" fill="#1D4ED8" fill-opacity="0.35"/>
+  <rect x="44" y="44" width="140" height="34" rx="17" fill="#FACC15"/>
+  <text x="114" y="66" text-anchor="middle" fill="#0A1E46" font-family="Arial, sans-serif" font-size="14" font-weight="800">MATHEMATICS</text>
+  <text x="44" y="155" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="34" font-weight="800">Quadratic Equations</text>
+  <text x="44" y="195" fill="#93C5FD" font-family="Arial, sans-serif" font-size="20" font-weight="600">SSC Class 10 • Algebra Mastery</text>
+  <text x="44" y="290" fill="#FDE047" font-family="Georgia, serif" font-size="22" font-style="italic">ax² + bx + c = 0</text>
+  <circle cx="530" cy="240" r="46" fill="#F59E0B"/>
+  <polygon points="518,220 554,240 518,260" fill="#0A1E46"/>
+</svg>

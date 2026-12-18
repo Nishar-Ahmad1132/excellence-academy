@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A1E46"/>
+      <stop offset="60%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="32" fill="url(#bg)"/>
+  <circle cx="540" cy="90" r="110" fill="#FFFFFF" fill-opacity="0.06"/>
+  <circle cx="90" cy="400" r="120" fill="#FACC15" fill-opacity="0.08"/>
+  <!-- Books stack -->
+  <rect x="64" y="320" width="160" height="32" rx="8" fill="#DC2626"/>
+  <rect x="74" y="286" width="150" height="32" rx="8" fill="#16A34A"/>
+  <rect x="58" y="252" width="166" height="32" rx="8" fill="#3B82F6"/>
+  <text x="140" y="273" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="14" font-weight="700">MATHEMATICS</text>
+  <text x="148" y="307" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="14" font-weight="700">SCIENCE</text>
+  <text x="144" y="341" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="14" font-weight="700">ENGLISH</text>
+  <!-- Trophy -->
+  <path d="M475 215 H555 V260 C555 288 538 308 515 312 C492 308 475 288 475 260 Z" fill="url(#gold)"/>
+  <rect x="505" y="310" width="20" height="34" fill="#F59E0B"/>
+  <rect x="485" y="342" width="60" height="16" rx="4" fill="#FDE047"/>
+  <!-- Central Study Desk & Student -->
+  <rect x="210" y="100" width="240" height="160" rx="18" fill="#FFFFFF" fill-opacity="0.14" stroke="#93C5FD" stroke-width="2"/>
+  <text x="330" y="142" text-anchor="middle" fill="#FACC15" font-family="Arial, sans-serif" font-size="16" font-weight="800">MAHARASHTRA BOARD</text>
+  <text x="330" y="172" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="800">KG to 12th STD</text>
+  <rect x="245" y="194" width="170" height="36" rx="18" fill="url(#gold)"/>
+  <text x="330" y="217" text-anchor="middle" fill="#0A1E46" font-family="Arial, sans-serif" font-size="14" font-weight="800">95%+ TOP RESULTS</text>
+  <!-- Graduation Cap Icon -->
+  <polygon points="140,180 206,208 140,236 74,208" fill="#0F172A"/>
+  <path d="M100 218 V240 C100 250 180 250 180 240 V218" fill="#1E3A8A"/>
+  <line x1="196" y1="212" x2="196" y2="246" stroke="#FACC15" stroke-width="4"/>
+  <!-- Floating Card -->
+  <rect x="255" y="290" width="205" height="96" rx="16" fill="#FFFFFF"/>
+  <text x="275" y="322" fill="#0A1E46" font-family="Arial, sans-serif" font-size="15" font-weight="800">Istekhar Ahmad</text>
+  <text x="275" y="344" fill="#1D4ED8" font-family="Arial, sans-serif" font-size="12" font-weight="700">Director &amp; Senior Educator</text>
+  <rect x="275" y="356" width="145" height="18" rx="9" fill="#EFF6FF"/>
+  <text x="347" y="369" text-anchor="middle" fill="#0A1E46" font-family="Arial, sans-serif" font-size="10" font-weight="700">Personal Attention</text>
+</svg>
